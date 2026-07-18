@@ -43,6 +43,7 @@ function navigateTo(page, data = null) {
     if (appShell) appShell.style.display = 'flex';
     if (landingNav) landingNav.style.display = 'none';
     renderAppPage(page);
+    localStorage.setItem('lastPage', page);
   } else if (page === 'login') {
     if (login) login.style.display = 'flex';
     if (landingNav) landingNav.style.display = 'none';
@@ -254,6 +255,14 @@ function pageHeader(title, subtitle, actionHtml) {
 }
 
 // ── Page: Dashboard ─────────────────────────────────────────────────────────
+const PAGE_NAMES = {
+  'dashboard': 'Dashboard', 'company': 'Company Hub', 'aptitude': 'Aptitude Arena',
+  'dsa': 'DSA Tracker', 'resume-analyzer': 'Resume Analyzer', 'resume-builder': 'Resume Builder',
+  'interview': 'Mock Interview', 'contest': 'Coding Contest', 'calendar': 'Calendar',
+  'resources': 'Resources', 'community': 'Community', 'analytics': 'Analytics',
+  'leaderboard': 'Leaderboard', 'profile': 'Profile', 'settings': 'Settings'
+};
+
 function renderDashboard() {
   const d = getData();
   const user = d.user || {};
@@ -263,6 +272,7 @@ function renderDashboard() {
   const selected = AppState.dashCompany || rd.company || 'Amazon';
   const overall = scores[selected] != null ? scores[selected] : (rd.overall || 0);
   const upcoming = (d.calendar || []).filter(e => new Date(e.date) >= new Date('2026-07-18')).slice(0, 4);
+  const lastPage = localStorage.getItem('lastPage');
 
   const companyOptions = Object.keys(scores).map(function(c) {
     return '<option value="' + c + '"' + (c === selected ? ' selected' : '') + '>' + c + '</option>';
@@ -270,11 +280,17 @@ function renderDashboard() {
 
   const ringOffset = 553 - (overall / 100) * 553;
 
+  const continueBanner = (lastPage && lastPage !== 'dashboard' && PAGE_NAMES[lastPage]) ?
+    '<div class="card" style="margin-bottom:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--accent);background:var(--bg-card)">' +
+    '<span style="font-size:.9rem;color:var(--text-secondary)"><i class="fas fa-history" style="color:var(--accent);margin-right:8px"></i>You were last on <strong style="color:var(--text-primary)">' + PAGE_NAMES[lastPage] + '</strong></span>' +
+    '<button class="btn btn-outline" onclick="navigateTo(\'' + lastPage + '\')" style="white-space:nowrap">Continue</button></div>' : '';
+
   return '<div class="page dashboard-page">' +
     '<div class="page-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
     '<div class="welcome-section"><h1>Welcome back, ' + (user.name || 'Student') + '! 👋</h1>' +
     '<p style="color:var(--text-secondary)">Here\'s your placement snapshot for today.</p></div>' +
     '<span class="streak-badge">' + fa('fa-fire') + ' ' + (stats.streak || 0) + '-day streak</span></div>' +
+    continueBanner +
 
     '<div class="dashboard-grid">' +
 
@@ -1226,19 +1242,39 @@ window.addEventListener('scroll', function() {
 // ── Init ─────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function() {
   applyTheme(AppState.theme);
-  const page = location.hash.slice(1) || 'landing';
+
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+  const hash = location.hash.slice(1);
+  let page = 'landing';
+
+  if (hash && APP_PAGES.includes(hash) && isLoggedIn) {
+    page = hash;
+  } else if (isLoggedIn) {
+    const lastPage = localStorage.getItem('lastPage');
+    page = (lastPage && APP_PAGES.includes(lastPage)) ? lastPage : 'dashboard';
+  } else {
+    page = hash || 'landing';
+  }
+
   navigateTo(page);
 
   const loginForm = document.getElementById('login-form');
   if (loginForm) loginForm.addEventListener('submit', function(e) {
     e.preventDefault();
     AppState.user = { name: (getData().user || {}).name || 'Student' };
+    localStorage.setItem('isLoggedIn', 'true');
     showToast('Welcome back!', 'success');
-    navigateTo('dashboard');
+    const lastPage = localStorage.getItem('lastPage');
+    if (lastPage && APP_PAGES.includes(lastPage)) {
+      navigateTo(lastPage);
+    } else {
+      navigateTo('dashboard');
+    }
   });
   const signupForm = document.getElementById('signup-form');
   if (signupForm) signupForm.addEventListener('submit', function(e) {
     e.preventDefault();
+    localStorage.setItem('isLoggedIn', 'true');
     showToast('Account created! Let\'s get you placed.', 'success');
     navigateTo('dashboard');
   });
