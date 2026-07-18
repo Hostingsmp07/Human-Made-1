@@ -1173,7 +1173,8 @@ function renderSettings() {
     '<select class="form-select"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div></div>' +
     '<div class="settings-section"><div class="settings-section-title">Account</div>' +
     '<button class="btn btn-outline btn-full" style="margin-bottom:12px" onclick="showToast(\'Password reset link sent!\',\'success\')">Change Password</button>' +
-    '<button class="btn btn-danger btn-full" onclick="showToast(\'Account deletion requires email confirmation\',\'warning\')">Delete Account</button></div>' +
+    '<button class="btn btn-danger btn-full" style="margin-bottom:12px" onclick="showToast(\'Account deletion requires email confirmation\',\'warning\')">Delete Account</button>' +
+    '<button class="btn btn-primary btn-full" onclick="logout()">Log Out</button></div>' +
     '<p style="color:var(--text-secondary);font-size:.85rem;text-align:center">PlaceMentor AI v1.0.0 · Built by Team Human Made</p>' +
     '</div>';
 }
@@ -1286,10 +1287,20 @@ window.addEventListener('hashchange', function() {
   if (valid.indexOf(hash) !== -1 && hash !== AppState.currentPage) navigateTo(hash);
 });
 
+// ── Logout ───────────────────────────────────────────────────────────────────
+function logout() {
+  localStorage.removeItem('isLoggedIn');
+  localStorage.removeItem('lastPage');
+  AppState.user = null;
+  AppState.currentPage = 'landing';
+  showToast('Logged out successfully', 'success');
+  navigateTo('landing');
+}
+
 // ── Global exports for inline handlers ───────────────────────────────────────
 Object.assign(window, {
   navigateTo, toggleTheme, toggleSidebar, toggleNotifications, closeNotifications, markAllRead, showToast,
-  scrollToLanding, toggleLandingNav,
+  scrollToLanding, toggleLandingNav, logout,
   changeReadinessCompany, improveArea,
   showCompanyDetail, backToCompanies,
   startQuiz, selectAnswer, nextQuestion,
