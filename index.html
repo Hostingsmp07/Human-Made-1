@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PlaceMentor AI — your all-in-one placement preparation portal. Aptitude, DSA, resume analysis, AI mock interviews, company prep and a real-time placement readiness score.">
+  <meta name="theme-color" content="#6c5ce7">
+  <meta property="og:title" content="PlaceMentor AI - Your Personal Placement Coach">
+  <meta property="og:description" content="Aptitude, DSA, Resume, Mock Interviews & Company Prep — everything you need to crack placements, powered by AI.">
+  <meta property="og:type" content="website">
+  <title>PlaceMentor AI - Your Personal Placement Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+
+
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Particles Canvas -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Landing Page -->
+  <div id="landing-page" class="page active">
+    <nav class="landing-nav" id="landing-nav">
+      <div class="nav-brand" onclick="scrollToLanding(event, 'hero')" style="cursor:pointer">
+        <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+        <span>PlaceMentor<span class="accent">AI</span></span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="#features" onclick="scrollToLanding(event, 'features')">Features</a>
+        <a href="#how" onclick="scrollToLanding(event, 'how')">How It Works</a>
+        <a href="#testimonials" onclick="scrollToLanding(event, 'testimonials')">Reviews</a>
+        <a href="#pricing" onclick="scrollToLanding(event, 'pricing')">Pricing</a>
+        <a href="#faq" onclick="scrollToLanding(event, 'faq')">FAQ</a>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle light/dark theme" title="Toggle theme"><i class="fas fa-moon" id="landing-theme-icon" aria-hidden="true"></i></button>
+        <button class="btn btn-outline" onclick="navigateTo('login')">Login</button>
+        <button class="btn btn-primary" onclick="navigateTo('signup')">Get Started</button>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" onclick="toggleLandingNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="nav-overlay" id="nav-overlay" onclick="toggleLandingNav()"></div>
+
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-sparkles"></i> AI-Powered Placement Preparation</div>
+        <h1 class="typewriter-lines">
+          <span class="tw-line" style="--i:0">Your Personal</span>
+          <span class="tw-line" style="--i:1">Placement Coach</span>
+          <span class="tw-line tw-gradient" style="--i:2">from Day 1 to Offer Letter</span>
+        </h1>
+        <p class="hero-desc">One portal to rule them all. Aptitude, DSA, Resume, Mock Interviews, Company Prep — everything you need, powered by AI, in one place.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('signup')">
+            <i class="fas fa-rocket"></i> Start Preparing Free
+          </button>
+          <button class="btn btn-glass btn-lg" onclick="navigateTo('dashboard')">
+            <i class="fas fa-play-circle"></i> Live Demo
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-number" data-target="250">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Companies Covered</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-number" data-target="5000">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Practice Questions</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-number" data-target="10000">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Students Prepared</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-number" data-target="95">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">Success Rate</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Floating stat cards -->
+        <div class="floating-card fc-dsa">
+          <div class="fc-icon" style="background: rgba(108,92,231,0.15)"><i class="fas fa-check-circle" style="color:#6c5ce7"></i></div>
+          <div class="fc-info">
+            <span class="fc-title">DSA Progress</span>
+            <span class="fc-value">78%</span>
+          </div>
+          <div class="fc-bar"><div class="fc-bar-fill" style="width:78%;background:linear-gradient(90deg,#6c5ce7,#a78bfa)"></div></div>
+        </div>
+
+        <div class="floating-card fc-streak">
+          <div class="fc-icon" style="background: rgba(225,112,85,0.15)"><i class="fas fa-fire" style="color:#e17055"></i></div>
+          <div class="fc-info">
+            <span class="fc-title">Study Streak</span>
+            <span class="fc-value">15 Days</span>
+          </div>
+          <div class="fc-sparks">
+            <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+          </div>
+        </div>
+
+        <div class="floating-card fc-rank">
+          <div class="fc-icon" style="background: rgba(253,203,110,0.15)"><i class="fas fa-trophy" style="color:#fdcb6e"></i></div>
+          <div class="fc-info">
+            <span class="fc-title">National Rank</span>
+            <span class="fc-value">#42</span>
+          </div>
+          <div class="fc-badge">Top 1%</div>
+        </div>
+
+        <!-- Center readiness orb -->
+        <div class="readiness-orb">
+          <svg viewBox="0 0 200 200" class="orb-svg">
+            <defs>
+              <linearGradient id="orbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6c5ce7"/>
+                <stop offset="50%" style="stop-color:#3b82f6"/>
+                <stop offset="100%" style="stop-color:#00cec9"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Background ring -->
+            <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10"/>
+            <!-- Progress ring -->
+            <circle cx="100" cy="100" r="85" fill="none" stroke="url(#orbGrad)" stroke-width="10" stroke-dasharray="534" stroke-dashoffset="534" stroke-linecap="round" transform="rotate(-90 100 100)" class="orb-progress" filter="url(#glow)"/>
+            <!-- Decorative dots on ring -->
+            <circle cx="100" cy="15" r="4" fill="#6c5ce7" class="orb-dot dot1"/>
+            <circle cx="185" cy="100" r="3" fill="#3b82f6" class="orb-dot dot2"/>
+            <circle cx="100" cy="185" r="4" fill="#00cec9" class="orb-dot dot3"/>
+          </svg>
+          <div class="orb-center">
+            <span class="orb-score" id="hero-orb-score">0</span><span class="orb-pct">%</span>
+            <span class="orb-label">Ready for Amazon</span>
+            <div class="orb-ring-indicator">
+              <span class="orb-mini-dot" style="background:#6c5ce7"></span>
+              <span class="orb-mini-label">Resume</span>
+              <span class="orb-mini-dot" style="background:#00cec9"></span>
+              <span class="orb-mini-label">Aptitude</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating XP card -->
+        <div class="floating-card fc-xp">
+          <div class="fc-icon" style="background: rgba(0,184,148,0.15)"><i class="fas fa-star" style="color:#00b894"></i></div>
+          <div class="fc-info">
+            <span class="fc-title">XP Earned</span>
+            <span class="fc-value">2,450</span>
+          </div>
+          <div class="fc-level">Level 12</div>
+        </div>
+
+        <!-- Floating goal card -->
+        <div class="floating-card fc-goal">
+          <div class="fc-icon" style="background: rgba(99,102,241,0.15)"><i class="fas fa-bullseye" style="color:#818cf8"></i></div>
+          <div class="fc-info">
+            <span class="fc-title">Today's Goal</span>
+            <span class="fc-value">2/3 Done</span>
+          </div>
+          <div class="fc-bar"><div class="fc-bar-fill" style="width:66%;background:linear-gradient(90deg,#818cf8,#c084fc)"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TRUSTED BY ═══ -->
+    <section class="trusted-section">
+      <p class="trusted-label">Trusted by students from</p>
+      <div class="trusted-logos">
+        <div class="trust-logo"><i class="fab fa-google"></i> Google</div>
+        <div class="trust-logo"><i class="fab fa-microsoft"></i> Microsoft</div>
+        <div class="trust-logo"><i class="fab fa-amazon"></i> Amazon</div>
+        <div class="trust-logo"><i class="fas fa-building"></i> TCS</div>
+        <div class="trust-logo"><i class="fas fa-building"></i> Infosys</div>
+        <div class="trust-logo"><i class="fas fa-paint-brush"></i> Adobe</div>
+        <div class="trust-logo"><i class="fas fa-shopping-bag"></i> Flipkart</div>
+        <div class="trust-logo"><i class="fas fa-building"></i> Wipro</div>
+      </div>
+    </section>
+
+    <!-- ═══ PROBLEM & SOLUTION ═══ -->
+    <section class="problem-section" id="problem">
+      <div class="section-header">
+        <span class="section-tag">Why PlaceMentor?</span>
+        <h2>Stop Scattering. <span class="gradient-text">Start Conquering.</span></h2>
+      </div>
+      <div class="ps-grid">
+        <div class="ps-card ps-before">
+          <div class="ps-badge before-badge"><i class="fas fa-times-circle"></i> Without PlaceMentor</div>
+          <ul class="ps-list">
+            <li><i class="fas fa-times"></i> Aptitude from one website</li>
+            <li><i class="fas fa-times"></i> DSA practice on another platform</li>
+            <li><i class="fas fa-times"></i> Resume builder somewhere else</li>
+            <li><i class="fas fa-times"></i> Interview prep on a third site</li>
+            <li><i class="fas fa-times"></i> Company info scattered everywhere</li>
+            <li><i class="fas fa-times"></i> No progress tracking across platforms</li>
+            <li><i class="fas fa-times"></i> No idea where you actually stand</li>
+          </ul>
+        </div>
+        <div class="ps-divider">
+          <div class="ps-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="ps-card ps-after">
+          <div class="ps-badge after-badge"><i class="fas fa-check-circle"></i> With PlaceMentor</div>
+          <ul class="ps-list">
+            <li><i class="fas fa-check"></i> Everything in one unified portal</li>
+            <li><i class="fas fa-check"></i> AI-powered personalized study plans</li>
+            <li><i class="fas fa-check"></i> Real-time placement readiness score</li>
+            <li><i class="fas fa-check"></i> Company-specific preparation guides</li>
+            <li><i class="fas fa-check"></i> Mock interviews with AI feedback</li>
+            <li><i class="fas fa-check"></i> Gamified learning with XP & badges</li>
+            <li><i class="fas fa-check"></i> Know exactly what to improve next</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section class="how-section" id="how">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2>From Zero to Offer in <span class="gradient-text">4 Simple Steps</span></h2>
+        <p>Our AI-powered system adapts to your goals and guides you every step of the way</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Set Your Target</h3>
+            <p>Choose your target company and tell us your current skill level. Our AI creates a personalized roadmap just for you.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-box"><i class="fas fa-crosshairs"></i></div>
+          </div>
+        </div>
+        <div class="how-connector"><div class="connector-line"></div></div>
+        <div class="how-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Follow the Roadmap</h3>
+            <p>Practice aptitude, solve DSA problems, analyze your resume, and prepare for interviews — all guided by AI.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-box"><i class="fas fa-route"></i></div>
+          </div>
+        </div>
+        <div class="how-connector"><div class="connector-line"></div></div>
+        <div class="how-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Track Your Readiness</h3>
+            <p>Watch your Placement Readiness Score grow. Get real-time feedback on what to improve and where you stand.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-box"><i class="fas fa-chart-line"></i></div>
+          </div>
+        </div>
+        <div class="how-connector"><div class="connector-line"></div></div>
+        <div class="how-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Land Your Dream Offer</h3>
+            <p>Walk into your interview fully prepared. Get the offer letter you've been working towards.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-box"><i class="fas fa-award"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURES ═══ -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2>Everything You Need to <span class="gradient-text">Crack Placements</span></h2>
+        <p>From aptitude to offer letter, we've got you covered</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up">
+          <div class="feature-icon" style="--accent: #6c5ce7"><i class="fas fa-building"></i></div>
+          <h3>Company Hub</h3>
+          <p>Detailed prep guides for 250+ companies including hiring process, eligibility, and previous year questions</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="100">
+          <div class="feature-icon" style="--accent: #00cec9"><i class="fas fa-brain"></i></div>
+          <h3>Aptitude Arena</h3>
+          <p>Interactive quizzes with timer, explanations, accuracy tracking across Quant, Logic, Verbal, and DI</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="200">
+          <div class="feature-icon" style="--accent: #fd79a8"><i class="fas fa-code"></i></div>
+          <h3>DSA Tracker</h3>
+          <p>Visual roadmap with progress tracking for Arrays, Strings, Trees, Graphs, DP and more</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="300">
+          <div class="feature-icon" style="--accent: #fdcb6e"><i class="fas fa-file-alt"></i></div>
+          <h3>AI Resume Analyzer</h3>
+          <p>Upload your resume and get instant AI-powered feedback on score, missing skills, and ATS compatibility</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="400">
+          <div class="feature-icon" style="--accent: #e17055"><i class="fas fa-robot"></i></div>
+          <h3>AI Mock Interview</h3>
+          <p>Practice HR & technical interviews with AI, get confidence scores and improvement tips</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="500">
+          <div class="feature-icon" style="--accent: #00b894"><i class="fas fa-chart-line"></i></div>
+          <h3>Readiness Score</h3>
+          <p>Get a personalized Placement Readiness Meter showing exactly where you stand for your target company</p>
+        </div>
+      </div>
+      <div class="features-grid" style="margin-top: 30px;">
+        <div class="feature-card" data-aos="fade-up" data-delay="600">
+          <div class="feature-icon" style="--accent: #a29bfe"><i class="fas fa-file-pdf"></i></div>
+          <h3>Resume Builder</h3>
+          <p>Build professional resumes with modern templates, drag-and-drop sections, and live preview</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="700">
+          <div class="feature-icon" style="--accent: #fab1a0"><i class="fas fa-trophy"></i></div>
+          <h3>Coding Contests</h3>
+          <p>Weekly coding competitions with live rankings, achievements, and certificates to boost your profile</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="800">
+          <div class="feature-icon" style="--accent: #55efc4"><i class="fas fa-calendar-alt"></i></div>
+          <h3>Placement Calendar</h3>
+          <p>Never miss a deadline with our calendar tracking company drives, hackathons, and internship openings</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ READINESS METER SHOWCASE ═══ -->
+    <section class="showcase-section">
+      <div class="showcase-content">
+        <span class="section-tag">Killer Feature</span>
+        <h2>Placement Readiness Meter</h2>
+        <p class="showcase-desc">The one feature that sets PlaceMentor apart. Our AI analyzes your resume quality, aptitude performance, DSA progress, mock interview scores, and communication practice — then generates a real-time readiness score for your target company.</p>
+        <div class="showcase-details">
+          <div class="showcase-item">
+            <i class="fas fa-file-alt" style="color: #6c5ce7"></i>
+            <div>
+              <strong>Resume Quality</strong>
+              <span>ATS compatibility, keyword optimization, formatting</span>
+            </div>
+          </div>
+          <div class="showcase-item">
+            <i class="fas fa-brain" style="color: #00cec9"></i>
+            <div>
+              <strong>Aptitude Performance</strong>
+              <span>Accuracy, speed, difficulty handling</span>
+            </div>
+          </div>
+          <div class="showcase-item">
+            <i class="fas fa-code" style="color: #fd79a8"></i>
+            <div>
+              <strong>DSA Progress</strong>
+              <span>Topics covered, problem difficulty, consistency</span>
+            </div>
+          </div>
+          <div class="showcase-item">
+            <i class="fas fa-comments" style="color: #fdcb6e"></i>
+            <div>
+              <strong>Interview Readiness</strong>
+              <span>Confidence, communication, technical depth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-visual">
+        <div class="readiness-demo-card">
+          <div class="rd-header">
+            <span class="rd-company">Amazon</span>
+            <span class="rd-badge">Target Company</span>
+          </div>
+          <div class="rd-ring-wrap">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+              <circle cx="100" cy="100" r="88" fill="none" stroke="url(#rdgrad)" stroke-width="10" stroke-dasharray="553" stroke-dashoffset="144" stroke-linecap="round" transform="rotate(-90 100 100)" class="rd-ring"/>
+              <defs>
+                <linearGradient id="rdgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#6c5ce7"/>
+                  <stop offset="100%" style="stop-color:#00cec9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="rd-center">
+              <span class="rd-pct">74%</span>
+              <span class="rd-label">Ready</span>
+            </div>
+          </div>
+          <div class="rd-breakdown">
+            <div class="rd-bar-item"><span>Resume</span><div class="rd-bar"><div class="rd-fill" style="width:78%;background:#6c5ce7"></div></div><span>78%</span></div>
+            <div class="rd-bar-item"><span>Aptitude</span><div class="rd-bar"><div class="rd-fill" style="width:85%;background:#00cec9"></div></div><span>85%</span></div>
+            <div class="rd-bar-item"><span>DSA</span><div class="rd-bar"><div class="rd-fill" style="width:65%;background:#fd79a8"></div></div><span>65%</span></div>
+            <div class="rd-bar-item"><span>Interview</span><div class="rd-bar"><div class="rd-fill" style="width:58%;background:#fdcb6e"></div></div><span>58%</span></div>
+            <div class="rd-bar-item"><span>Communication</span><div class="rd-bar"><div class="rd-fill" style="width:80%;background:#00b894"></div></div><span>80%</span></div>
+          </div>
+          <div class="rd-suggestion">
+            <i class="fas fa-lightbulb"></i>
+            Focus on DSA Graph problems and Mock Interviews to reach 85%
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURE SHOWCASES ═══ -->
+    <section class="feature-showcase-section">
+      <div class="section-header">
+        <span class="section-tag">Deep Dive</span>
+        <h2>Built for <span class="gradient-text">Serious Preparation</span></h2>
+      </div>
+      <div class="showcase-cards">
+        <div class="fs-card">
+          <div class="fs-visual">
+            <div class="fs-mockup company-mockup">
+              <div class="mockup-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="mockup-title">Company Hub — Google</span></div>
+              <div class="mockup-body">
+                <div class="mockup-row"><span class="mockup-label">Package</span><span class="mockup-value highlight">12-35 LPA</span></div>
+                <div class="mockup-row"><span class="mockup-label">Difficulty</span><span class="mockup-value hard">Hard</span></div>
+                <div class="mockup-row"><span class="mockup-label">Rating</span><span class="mockup-value">★★★★★ 4.8</span></div>
+                <div class="mockup-divider"></div>
+                <div class="mockup-subtitle">Hiring Process</div>
+                <div class="mockup-steps">
+                  <div class="mockup-step done">OA Round</div>
+                  <div class="mockup-step done">Phone Screen</div>
+                  <div class="mockup-step active">Onsite</div>
+                  <div class="mockup-step">Team Match</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fs-text">
+            <h3>Company Preparation Hub</h3>
+            <p>Get inside information on 250+ companies. Know the hiring process, eligibility criteria, important DSA topics, frequently asked questions, and expected salary — all curated from real interview experiences.</p>
+            <ul class="fs-features">
+              <li><i class="fas fa-check-circle"></i> Step-by-step hiring process breakdown</li>
+              <li><i class="fas fa-check-circle"></i> Previous year questions & topics</li>
+              <li><i class="fas fa-check-circle"></i> Real interview experiences from students</li>
+              <li><i class="fas fa-check-circle"></i> Difficulty level & preparation tips</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fs-card reverse">
+          <div class="fs-visual">
+            <div class="fs-mockup quiz-mockup">
+              <div class="mockup-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="mockup-title">Aptitude Arena — Quant</span></div>
+              <div class="mockup-body">
+                <div class="mockup-progress"><div class="mockup-progress-fill" style="width:60%"></div></div>
+                <div class="mockup-qnum">Question 6 of 10</div>
+                <div class="mockup-question">A train 150m long passes a pole in 15 seconds. How long to pass a 450m platform?</div>
+                <div class="mockup-options">
+                  <div class="mockup-option wrong">A. 45 seconds <i class="fas fa-times"></i></div>
+                  <div class="mockup-option correct">B. 60 seconds <i class="fas fa-check"></i></div>
+                  <div class="mockup-option">C. 30 seconds</div>
+                  <div class="mockup-option">D. 50 seconds</div>
+                </div>
+                <div class="mockup-timer"><i class="fas fa-clock"></i> 02:34</div>
+              </div>
+            </div>
+          </div>
+          <div class="fs-text">
+            <h3>Aptitude Arena</h3>
+            <p>Sharpen your quantitative, logical, verbal, and data interpretation skills with timed quizzes, instant feedback, and detailed explanations. Track your accuracy and improve daily.</p>
+            <ul class="fs-features">
+              <li><i class="fas fa-check-circle"></i> 32+ questions across 4 categories</li>
+              <li><i class="fas fa-check-circle"></i> Timer-based quizzes for exam simulation</li>
+              <li><i class="fas fa-check-circle"></i> Instant answer feedback with explanations</li>
+              <li><i class="fas fa-check-circle"></i> Accuracy tracking & topic-wise analysis</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fs-card">
+          <div class="fs-visual">
+            <div class="fs-mockup interview-mockup">
+              <div class="mockup-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="mockup-title">AI Mock Interview</span></div>
+              <div class="mockup-body chat-mockup">
+                <div class="chat-m ai"><span>Tell me about yourself and why you're interested in this role.</span></div>
+                <div class="chat-m user"><span>I'm a CS graduate passionate about building scalable systems...</span></div>
+                <div class="chat-m ai"><span>Great! Can you explain a challenging project you've worked on?</span></div>
+                <div class="chat-typing"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="fs-text">
+            <h3>AI Mock Interview</h3>
+            <p>Practice makes perfect. Our AI interviewer asks real questions, evaluates your responses, and provides detailed feedback on confidence, communication, and content quality.</p>
+            <ul class="fs-features">
+              <li><i class="fas fa-check-circle"></i> HR & Technical interview modes</li>
+              <li><i class="fas fa-check-circle"></i> Real-time scoring & feedback</li>
+              <li><i class="fas fa-check-circle"></i> Improvement tips after each session</li>
+              <li><i class="fas fa-check-circle"></i> Confidence & communication metrics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONIALS ═══ -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="section-header">
+        <span class="section-tag">Success Stories</span>
+        <h2>Hear From Students Who <span class="gradient-text">Cracked It</span></h2>
+        <p>Real stories from real students who transformed their preparation</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"PlaceMentor's Readiness Score showed me exactly where I was lacking. I focused on DSA Graphs and System Design, and within 2 months, I cracked Google!"</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background: #e17055">AK</div>
+            <div>
+              <strong>Arjun Kumar</strong>
+              <span>Google SDE-1 | 28 LPA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card featured">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The AI Mock Interview feature is a game-changer. I practiced every day for 2 weeks and my confidence went from 45% to 88%. Got placed at Amazon!"</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background: #6c5ce7">SP</div>
+            <div>
+              <strong>Sneha Patel</strong>
+              <span>Amazon SDE-1 | 26 LPA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I used to juggle 5 different platforms. PlaceMentor put everything in one place. The company hub helped me prepare specifically for Microsoft's interview format."</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background: #00b894">RM</div>
+            <div>
+              <strong>Rahul Mehta</strong>
+              <span>Microsoft SDE-2 | 32 LPA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The Resume Analyzer told me my resume had zero quantified achievements. After fixing that, I started getting interview calls. Now I'm at TCS Digital!"</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background: #fd79a8">PS</div>
+            <div>
+              <strong>Priya Sharma</strong>
+              <span>TCS Digital | 7.5 LPA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The gamification keeps me motivated. I've maintained a 45-day streak and climbed to Rank #3. The XP system makes studying addictive!"</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background: #0984e3">VR</div>
+            <div>
+              <strong>Vikram Rao</strong>
+              <span>Infosys InfyTQ | 8 LPA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★☆</div>
+          <p class="testimonial-text">"As a tier-3 college student, I thought placements were impossible. PlaceMentor's structured roadmap gave me a clear path. Got placed at Adobe!"</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background: #00cec9">AT</div>
+            <div>
+              <strong>Ananya Tiwari</strong>
+              <span>Adobe SDE-1 | 18 LPA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ STATS SECTION ═══ -->
+    <section class="stats-section" id="stats">
+      <div class="section-header">
+        <span class="section-tag">Impact</span>
+        <h2>Numbers That <span class="gradient-text">Speak volumes</span></h2>
+      </div>
+      <div class="big-stats-grid">
+        <div class="big-stat-card">
+          <div class="big-stat-icon" style="background: rgba(108,92,231,0.15)"><i class="fas fa-building" style="color:#6c5ce7"></i></div>
+          <div class="big-stat-number" data-target="250">0</div>
+          <div class="big-stat-suffix">+</div>
+          <div class="big-stat-label">Companies Covered</div>
+          <div class="big-stat-desc">Google, Microsoft, Amazon, TCS, and 246 more</div>
+        </div>
+        <div class="big-stat-card">
+          <div class="big-stat-icon" style="background: rgba(0,206,201,0.15)"><i class="fas fa-question-circle" style="color:#00cec9"></i></div>
+          <div class="big-stat-number" data-target="5000">0</div>
+          <div class="big-stat-suffix">+</div>
+          <div class="big-stat-label">Practice Questions</div>
+          <div class="big-stat-desc">Aptitude, DSA, Interview — every question you need</div>
+        </div>
+        <div class="big-stat-card">
+          <div class="big-stat-icon" style="background: rgba(253,121,168,0.15)"><i class="fas fa-users" style="color:#fd79a8"></i></div>
+          <div class="big-stat-number" data-target="10000">0</div>
+          <div class="big-stat-suffix">+</div>
+          <div class="big-stat-label">Students Prepared</div>
+          <div class="big-stat-desc">Across 500+ colleges nationwide</div>
+        </div>
+        <div class="big-stat-card">
+          <div class="big-stat-icon" style="background: rgba(0,184,148,0.15)"><i class="fas fa-check-circle" style="color:#00b894"></i></div>
+          <div class="big-stat-number" data-target="95">0</div>
+          <div class="big-stat-suffix">%</div>
+          <div class="big-stat-label">Success Rate</div>
+          <div class="big-stat-desc">Students who used PlaceMentor got placed</div>
+        </div>
+        <div class="big-stat-card">
+          <div class="big-stat-icon" style="background: rgba(253,203,110,0.15)"><i class="fas fa-award" style="color:#fdcb6e"></i></div>
+          <div class="big-stat-number" data-target="150">0</div>
+          <div class="big-stat-suffix">+</div>
+          <div class="big-stat-label">Offers Generated</div>
+          <div class="big-stat-desc">From tier-1 and tier-2 companies</div>
+        </div>
+        <div class="big-stat-card">
+          <div class="big-stat-icon" style="background: rgba(162,155,254,0.15)"><i class="fas fa-star" style="color:#a29bfe"></i></div>
+          <div class="big-stat-number" data-target="4.9">0</div>
+          <div class="big-stat-suffix">/5</div>
+          <div class="big-stat-label">User Rating</div>
+          <div class="big-stat-desc">Rated by 2,000+ active students</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PRICING ═══ -->
+    <section class="pricing-section" id="pricing">
+      <div class="section-header">
+        <span class="section-tag">Pricing</span>
+        <h2>Start Free. <span class="gradient-text">Upgrade When Ready.</span></h2>
+        <p>Everything you need to start — premium features when you're serious</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Free</h3>
+            <div class="pricing-price">₹0<span>/forever</span></div>
+            <p>Perfect for getting started</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Company Hub (all companies)</li>
+            <li><i class="fas fa-check"></i> Aptitude Arena (basic quizzes)</li>
+            <li><i class="fas fa-check"></i> DSA Tracker (progress tracking)</li>
+            <li><i class="fas fa-check"></i> Placement Readiness Score</li>
+            <li><i class="fas fa-check"></i> Community Forum Access</li>
+            <li><i class="fas fa-check"></i> Basic Analytics</li>
+            <li class="disabled"><i class="fas fa-times"></i> AI Mock Interviews</li>
+            <li class="disabled"><i class="fas fa-times"></i> Resume Analyzer</li>
+            <li class="disabled"><i class="fas fa-times"></i> Coding Contests</li>
+            <li class="disabled"><i class="fas fa-times"></i> Priority Support</li>
+          </ul>
+          <button class="btn btn-outline btn-full" onclick="navigateTo('signup')">Get Started Free</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-header">
+            <h3>Pro</h3>
+            <div class="pricing-price">₹199<span>/month</span></div>
+            <p>Everything you need to crack placements</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Everything in Free</li>
+            <li><i class="fas fa-check"></i> Unlimited AI Mock Interviews</li>
+            <li><i class="fas fa-check"></i> AI Resume Analyzer</li>
+            <li><i class="fas fa-check"></i> Resume Builder (all templates)</li>
+            <li><i class="fas fa-check"></i> Weekly Coding Contests</li>
+            <li><i class="fas fa-check"></i> Advanced Analytics & Reports</li>
+            <li><i class="fas fa-check"></i> AI Study Planner</li>
+            <li><i class="fas fa-check"></i> Priority Support</li>
+            <li><i class="fas fa-check"></i> Company-specific Checklists</li>
+            <li><i class="fas fa-check"></i> Certificates of Completion</li>
+          </ul>
+          <button class="btn btn-primary btn-full" onclick="navigateTo('signup')">Start Pro Trial</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Team</h3>
+            <div class="pricing-price">₹499<span>/month</span></div>
+            <p>For colleges & training centers</p>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Everything in Pro</li>
+            <li><i class="fas fa-check"></i> Up to 100 students</li>
+            <li><i class="fas fa-check"></i> Admin Dashboard</li>
+            <li><i class="fas fa-check"></i> Student Progress Reports</li>
+            <li><i class="fas fa-check"></i> Custom Branding</li>
+            <li><i class="fas fa-check"></i> Bulk Resume Analysis</li>
+            <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+            <li><i class="fas fa-check"></i> API Access</li>
+            <li><i class="fas fa-check"></i> Custom Contests</li>
+            <li><i class="fas fa-check"></i> SLA & Support</li>
+          </ul>
+          <button class="btn btn-outline btn-full" onclick="navigateTo('signup')">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="faq-section" id="faq">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Got <span class="gradient-text">Questions?</span></h2>
+        <p>Everything you need to know about PlaceMentor AI</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>What is PlaceMentor AI?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>PlaceMentor AI is a comprehensive placement preparation portal that combines aptitude practice, DSA tracking, resume analysis, mock interviews, company-specific preparation, and gamification — all powered by AI — in a single platform.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>Is PlaceMentor really free?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! The Free plan includes Company Hub, basic Aptitude Arena, DSA Tracker, and your Placement Readiness Score. For AI Mock Interviews, Resume Analyzer, and advanced features, you can upgrade to Pro.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>How does the Placement Readiness Score work?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Our AI analyzes your resume quality, aptitude quiz performance, DSA problem-solving progress, mock interview scores, and communication practice. It then generates a personalized readiness percentage (0-100%) for your target company, along with specific recommendations on what to improve.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>Which companies do you cover?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>We cover 250+ companies including Google, Microsoft, Amazon, TCS, Infosys, Adobe, Flipkart, Wipro, HCL, Accenture, and many more. Each company page includes hiring process, eligibility, important topics, previous year questions, and preparation tips.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>How accurate is the AI Mock Interview?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Our AI is trained on thousands of real interview transcripts. It evaluates your responses on content quality, confidence, communication skills, and relevance. After each session, you receive a detailed score breakdown and specific improvement tips.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>Can I use PlaceMentor on my phone?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely! PlaceMentor is fully responsive and works beautifully on phones, tablets, and desktops. You can practice aptitude quizzes, review DSA problems, and even do mock interviews on mobile.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>Do I get a certificate after completing preparation?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! Pro users receive certificates of completion for various preparation modules. You can also earn badges and achievements as you progress, which you can showcase on your LinkedIn profile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FINAL CTA ═══ -->
+    <section class="cta-section">
+      <div class="cta-card">
+        <h2>Ready to Ace Your Placements?</h2>
+        <p>Join 10,000+ students who transformed their preparation with PlaceMentor AI</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('signup')">
+            <i class="fas fa-rocket"></i> Start Your Journey
+          </button>
+          <button class="btn btn-glass btn-lg" onclick="navigateTo('dashboard')">
+            <i class="fas fa-play-circle"></i> Try Live Demo
+          </button>
+        </div>
+        <div class="cta-note">
+          <i class="fas fa-check-circle"></i> No credit card required &bull;
+          <i class="fas fa-check-circle"></i> Free forever plan &bull;
+          <i class="fas fa-check-circle"></i> Cancel anytime
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="landing-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+          <span>PlaceMentor<span class="accent">AI</span></span>
+        </div>
+        <div class="footer-links-row">
+          <a href="#features" onclick="scrollToLanding(event, 'features')">Features</a>
+          <a href="#pricing" onclick="scrollToLanding(event, 'pricing')">Pricing</a>
+          <a href="#faq" onclick="scrollToLanding(event, 'faq')">FAQ</a>
+          <a href="#" onclick="navigateTo('dashboard')">Dashboard</a>
+          <a href="#" onclick="navigateTo('resources')">Resources</a>
+          <a href="#" onclick="navigateTo('community')">Community</a>
+        </div>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div class="footer-team-inline">
+          <span class="team-badge"><i class="fas fa-users"></i> Team Human Made</span>
+          <span class="member">Saksham Tayal</span>
+          <span class="dot-sep">&bull;</span>
+          <span class="member">Archit Garg</span>
+          <span class="dot-sep">&bull;</span>
+          <span class="member">Chirag Nagpal</span>
+        </div>
+        <p>&copy; 2026 PlaceMentor AI &bull; Built with <i class="fas fa-heart" style="color:#ef4444"></i> for students</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Login Page -->
+  <div id="login-page" class="page auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h2>Welcome Back</h2>
+          <p>Login to continue your preparation</p>
+        </div>
+        <form class="auth-form" id="login-form">
+          <div class="form-group">
+            <label>Email</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input type="email" placeholder="student@college.edu" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" placeholder="Enter password" required>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>Remember me</span>
+            </label>
+            <a href="#" class="link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="social-auth">
+          <button class="btn btn-social"><i class="fab fa-google"></i> Google</button>
+          <button class="btn btn-social"><i class="fab fa-github"></i> GitHub</button>
+        </div>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="navigateTo('signup')">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Page -->
+  <div id="signup-page" class="page auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h2>Create Account</h2>
+          <p>Start your placement preparation journey</p>
+        </div>
+        <form class="auth-form" id="signup-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input type="text" id="signup-name" placeholder="John" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input type="text" placeholder="Doe" required>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input type="email" placeholder="student@college.edu" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Target Company</label>
+            <div class="input-wrapper">
+              <i class="fas fa-building"></i>
+              <select required>
+                <option value="">Select company</option>
+                <option>Google</option><option>Microsoft</option><option>Amazon</option>
+                <option>TCS</option><option>Infosys</option><option>Adobe</option>
+                <option>Wipro</option><option>HCL</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" placeholder="Create password" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="navigateTo('login')">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell (Dashboard + All Pages) -->
+  <div id="app-shell" class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+        <span class="brand-text">PlaceMentor<span class="accent">AI</span></span>
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+          <i class="fas fa-th-large"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-item" data-page="company" onclick="navigateTo('company')">
+          <i class="fas fa-building"></i><span>Company Hub</span>
+        </a>
+        <a class="nav-item" data-page="aptitude" onclick="navigateTo('aptitude')">
+          <i class="fas fa-brain"></i><span>Aptitude Arena</span>
+        </a>
+        <a class="nav-item" data-page="dsa" onclick="navigateTo('dsa')">
+          <i class="fas fa-code"></i><span>DSA Tracker</span>
+        </a>
+        <a class="nav-item" data-page="resume-analyzer" onclick="navigateTo('resume-analyzer')">
+          <i class="fas fa-file-alt"></i><span>Resume Analyzer</span>
+        </a>
+        <a class="nav-item" data-page="resume-builder" onclick="navigateTo('resume-builder')">
+          <i class="fas fa-file-pdf"></i><span>Resume Builder</span>
+        </a>
+        <a class="nav-item" data-page="interview" onclick="navigateTo('interview')">
+          <i class="fas fa-comments"></i><span>Mock Interview</span>
+        </a>
+        <a class="nav-item" data-page="contest" onclick="navigateTo('contest')">
+          <i class="fas fa-trophy"></i><span>Coding Contest</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a class="nav-item" data-page="calendar" onclick="navigateTo('calendar')">
+          <i class="fas fa-calendar-alt"></i><span>Calendar</span>
+        </a>
+        <a class="nav-item" data-page="resources" onclick="navigateTo('resources')">
+          <i class="fas fa-book"></i><span>Resources</span>
+        </a>
+        <a class="nav-item" data-page="community" onclick="navigateTo('community')">
+          <i class="fas fa-users"></i><span>Community</span>
+        </a>
+        <a class="nav-item" data-page="analytics" onclick="navigateTo('analytics')">
+          <i class="fas fa-chart-bar"></i><span>Analytics</span>
+        </a>
+        <a class="nav-item" data-page="leaderboard" onclick="navigateTo('leaderboard')">
+          <i class="fas fa-medal"></i><span>Leaderboard</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a class="nav-item" data-page="profile" onclick="navigateTo('profile')">
+          <i class="fas fa-user-circle"></i><span>Profile</span>
+        </a>
+        <a class="nav-item" data-page="settings" onclick="navigateTo('settings')">
+          <i class="fas fa-cog"></i><span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="avatar">JD</div>
+          <div class="user-info">
+            <span class="user-name">John Doe</span>
+            <span class="user-level">Level 12 Explorer</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search topics, companies, questions...">
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="xp-badge"><i class="fas fa-star"></i> <span>2,450 XP</span></div>
+          <button class="icon-btn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications()">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+          </button>
+          <div class="avatar-sm" onclick="navigateTo('profile')">JD</div>
+        </div>
+      </header>
+
+      <!-- Page Container -->
+      <div class="page-container" id="page-container">
+        <!-- Pages rendered here by JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
